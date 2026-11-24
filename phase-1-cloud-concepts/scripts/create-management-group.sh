@@ -12,7 +12,8 @@ SUB_ID=$(az account show --query id -o tsv | tr -d '\r')
 TENANT_ID=$(az account show --query tenantId -o tsv | tr -d '\r')   # = Tenant Root Group ID
 
 # 1. Create mg-lab under the Tenant Root Group (skip if it already exists)
-if az account management-group show --name "$MG_NAME" -o none 2>/dev/null; then
+existing=$(az account management-group list --query "[?name=='${MG_NAME}'].name" -o tsv | tr -d '\r')
+if [[ -n "$existing" ]]; then
   echo "[skip]   ${MG_NAME} already exists"
 else
   echo "[create] ${MG_NAME} under Tenant Root Group"
