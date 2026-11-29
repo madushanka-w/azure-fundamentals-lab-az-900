@@ -56,3 +56,42 @@ Portal → Management groups shows Tenant Root Group → Lab → Azure subscript
 - The Tenant Root Group can't be moved or deleted.
 - Up to 6 levels of management groups below the root.
 - Inheritance only flows downward: an assignment on `mg-lab` reaches the subscription, its resource groups and resources.
+
+
+## Step 3 — Resource groups + teardown
+
+> Four tagged resource groups, one per layer, created by an idempotent script and removed by a shared teardown script that finds everything tagged `project=az900-lab`.
+
+```mermaid
+flowchart TD
+  MG["mg-lab"] --> SUB["Azure subscription 1"]
+  SUB --> N["rg-network<br/>Phase 2"]
+  SUB --> C["rg-compute<br/>Phase 3"]
+  SUB --> D["rg-data<br/>Phase 4"]
+  SUB --> M["rg-mgmt<br/>Phases 5–6"]
+```
+
+| Setting | Value | Why |
+|---|---|---|
+| Groups | `rg-network`, `rg-compute`, `rg-data`, `rg-mgmt` | Grouped by layer and shared lifecycle; each later phase fills one |
+| Region | `southeastasia` | Where the group's metadata is stored |
+| Tags | `lab_tags <phase-N> cli` (5 required tags) | Tags are not inherited — groups and resources are each tagged |
+| Create | `phase-1-cloud-concepts/scripts/create-resource-groups.sh [phase-N]` | Idempotent; skips existing groups instead of overwriting their tags |
+| Teardown | `scripts/teardown.sh [--yes]` | Deletes every group tagged `project=az900-lab`; asks first; leaves `mg-lab` |
+| Lifetime | Per session | Deleted at the end of every session; recreated in one command |
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/create-resource-groups.sh    # 4 × [create], then 4 × [skip] on re-run
+bash phase-1-cloud-concepts/scripts/check-tags.sh                # [OK]
+bash scripts/teardown.sh                                         # n = cancelled, y = deleted
+bash scripts/teardown.sh                                         # [OK] Nothing to delete
+```
+
+**Gotchas**
+- Deleting a resource group deletes everything inside it — no undo.
+- `az group create` on an existing group replaces its tags; the script checks `az group exists` first.
+- Tags are not inherited from the group to its resources.
+- A group's region is only where its metadata lives; its resources can be in other regions.
+- Teardown only finds groups tagged `project=az900-lab`; Azure-created groups like `NetworkWatcherRG` stay (free).
