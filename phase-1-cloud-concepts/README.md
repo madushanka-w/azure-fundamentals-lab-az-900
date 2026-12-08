@@ -99,7 +99,7 @@ bash scripts/teardown.sh                                         # [OK] Nothing 
 
 ## Step 4 — Regions, region pairs, availability zones
 
-> Mapped the lab region: Southeast Asia (Singapore), paired with East Asia (Hong Kong), with three availability zones for the B1s VM size used in Phase 3.
+> Mapped the lab region: Southeast Asia (Singapore), paired with East Asia (Hong Kong). The region offers `Standard_B1s` in zones 1–3, but this free-trial subscription is blocked from using it there.
 
 ```mermaid
 flowchart TD
@@ -115,7 +115,8 @@ flowchart TD
 |---|---|---|
 | Region | `southeastasia` (Singapore) | — (choice drives latency, price, service availability, data residency) |
 | Region count | _<your number>_ physical regions visible to this subscription | — |
-| Availability zones | 3 zones offer `Standard_B1s` | Datacenter failure |
+| Availability zones | Southeast Asia offers `Standard_B1s` in zones 1, 2, 3 | Datacenter failure |
+| Subscription access | `Standard_B1s` **blocked** here: `Location` + `Zone` → `NotAvailableForSubscription` (free-trial limit) | — |
 | Region pair | `eastasia` (Hong Kong), same geography | Region-wide failure; updates roll out one region at a time |
 | Script | `phase-1-cloud-concepts/scripts/explore-regions.sh [region]` | Read-only report, creates nothing |
 
@@ -140,3 +141,4 @@ Portal → Virtual machines → Create: Region list, and Availability options �
 - Some newer regions have no pair and rely on availability zones for resilience.
 - Zone numbers are per subscription: "zone 1" in one subscription isn't necessarily the same building as "zone 1" in another.
 - Prices differ between regions; check the pricing calculator per region (Step 5).
+- `az vm list-skus` hides sizes your subscription can't use; add `--all` to see them with their `restrictions`. `az vm list-sizes` shows only the region catalogue, not what you're allowed to deploy.
