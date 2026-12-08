@@ -95,3 +95,48 @@ bash scripts/teardown.sh                                         # [OK] Nothing 
 - Tags are not inherited from the group to its resources.
 - A group's region is only where its metadata lives; its resources can be in other regions.
 - Teardown only finds groups tagged `project=az900-lab`; Azure-created groups like `NetworkWatcherRG` stay (free).
+
+
+## Step 4 — Regions, region pairs, availability zones
+
+> Mapped the lab region: Southeast Asia (Singapore), paired with East Asia (Hong Kong), with three availability zones for the B1s VM size used in Phase 3.
+
+```mermaid
+flowchart TD
+  G["Geography: Asia Pacific"] --> SEA["Southeast Asia<br/>Singapore"]
+  G --> EA["East Asia<br/>Hong Kong"]
+  SEA <-. "region pair" .-> EA
+  SEA --> Z1["Zone 1"]
+  SEA --> Z2["Zone 2"]
+  SEA --> Z3["Zone 3"]
+```
+
+| Concept | Lab finding | Protects against |
+|---|---|---|
+| Region | `southeastasia` (Singapore) | — (choice drives latency, price, service availability, data residency) |
+| Region count | _<your number>_ physical regions visible to this subscription | — |
+| Availability zones | 3 zones offer `Standard_B1s` | Datacenter failure |
+| Region pair | `eastasia` (Hong Kong), same geography | Region-wide failure; updates roll out one region at a time |
+| Script | `phase-1-cloud-concepts/scripts/explore-regions.sh [region]` | Read-only report, creates nothing |
+
+| Service type | Meaning | Example |
+|---|---|---|
+| Zonal | Pinned to one zone | VM in zone 1 |
+| Zone-redundant | Spread across zones by Azure | ZRS storage, Standard Load Balancer |
+| Non-regional | Not tied to a region | Microsoft Entra ID, Azure DNS, Traffic Manager |
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/explore-regions.sh            # lab region, pair, zones
+bash phase-1-cloud-concepts/scripts/explore-regions.sh eastasia   # the pair points back
+```
+
+Portal → Virtual machines → Create: Region list, and Availability options → Availability zone → zones 1, 2, 3 (closed without creating).
+
+**Gotchas**
+- Zones exist only in regions that support them; not every service or VM size is zonal everywhere.
+- A VM size can be restricted for a subscription (`restrictions` in `az vm list-skus`) even when the region offers it.
+- Some newer regions have no pair and rely on availability zones for resilience.
+- Zone numbers are per subscription: "zone 1" in one subscription isn't necessarily the same building as "zone 1" in another.
+- Prices differ between regions; check the pricing calculator per region (Step 5).
