@@ -142,3 +142,42 @@ Portal → Virtual machines → Create: Region list, and Availability options �
 - Zone numbers are per subscription: "zone 1" in one subscription isn't necessarily the same building as "zone 1" in another.
 - Prices differ between regions; check the pricing calculator per region (Step 5).
 - `az vm list-skus` hides sizes your subscription can't use; add `--all` to see them with their `restrictions`. `az vm list-sizes` shows only the region catalogue, not what you're allowed to deploy.
+
+
+## Step 5 — Pricing and TCO
+
+> Estimated the lab's VM cost with the pricing calculator and the Retail Prices API, compared regions and commitment options, and listed what a TCO comparison includes.
+
+| Item (B1s, Linux) | Southeast Asia | Central India | East Asia |
+|---|---|---|---|
+| Pay-as-you-go, 730 h | _$x.xx_ | _$x.xx_ | _$x.xx_ |
+| Pay-as-you-go, 20 h (lab use) | _$x.xx_ | — | — |
+| 1-year reserved (per month) | _$x.xx_ | — | — |
+
+| Tool | Answers | Status |
+|---|---|---|
+| Pricing calculator | Monthly cost of planned Azure resources | Used |
+| `compare-vm-prices.sh` | Same VM's list price across regions (Retail Prices API) | Built |
+| TCO calculator | On-premises vs Azure over years | _<loaded / redirected — record what you saw>_ |
+| Azure Migrate business case | Current Microsoft tool for TCO from a scanned estate | Concept only |
+| Cost Management | Actual spend | Phase 6 |
+
+**Price factors:** resource type and size · hours running · region · outbound data · OS licence · commitment (reserved / savings plan) · Spot.
+
+**TCO categories:** hardware + refresh · electricity + cooling · datacenter space · network gear · licences · staff time — CapEx up front vs OpEx monthly.
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/compare-vm-prices.sh
+bash phase-1-cloud-concepts/scripts/compare-vm-prices.sh Standard_B2s southeastasia centralindia
+```
+
+The Southeast Asia 730 h figure matches the calculator within rounding.
+
+**Gotchas**
+- Calculator and API figures are list prices: no tax, no discounts, no free-tier hours.
+- A VM's price excludes its disk, public IP and outbound data — add them separately.
+- Stopped (deallocated) VMs don't pay compute, but their disks still cost money.
+- Price and availability are separate: a region can list a price for a size your subscription can't deploy.
+- In bash double quotes, `$filter` is read as a variable — write `\$filter` for the API parameter.
