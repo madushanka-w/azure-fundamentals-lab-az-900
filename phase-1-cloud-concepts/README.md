@@ -181,3 +181,108 @@ The Southeast Asia 730 h figure matches the calculator within rounding.
 - Stopped (deallocated) VMs don't pay compute, but their disks still cost money.
 - Price and availability are separate: a region can list a price for a size your subscription can't deploy.
 - In bash double quotes, `$filter` is read as a variable — write `\$filter` for the API parameter.
+
+
+## Step 6 — SLA and composite SLA
+
+> An SLA is Microsoft's monthly uptime promise for one service, with conditions and a service-credit remedy; combining services in series lowers the overall SLA, adding redundancy in parallel raises it.
+
+```mermaid
+flowchart LR
+  subgraph Series["Series — multiply (goes down)"]
+    U1["User"] --> W["Web VM 99.9%"] --> D["Database 99.99%"]
+  end
+  subgraph Parallel["Parallel — 1 − product of failures (goes up)"]
+    U2["User"] --> V1["VM zone 1 99.9%"]
+    U2 --> V2["VM zone 2 99.9%"]
+  end
+```
+
+| SLA | Downtime / month (730 h) |
+|---|---|
+| 99% | 7.3 h |
+| 99.9% | 43.8 min |
+| 99.95% | 21.9 min |
+| 99.99% | 4.4 min |
+
+| VM deployment | SLA |
+|---|---|
+| Single VM, Standard HDD | 95% |
+| Single VM, Standard SSD | 99.5% |
+| Single VM, Premium SSD / Ultra | 99.9% |
+| 2+ VMs, availability set | 99.95% |
+| 2+ VMs, 2+ availability zones | 99.99% |
+
+| Composite | Formula | Example | Result |
+|---|---|---|---|
+| Series | SLA₁ × SLA₂ × … | 99.9% × 99.99% | 99.89% |
+| Parallel | 1 − (1−SLA₁) × (1−SLA₂) | 99.9% ‖ 99.9% | 99.9999% (theoretical) |
+
+Script: `phase-1-cloud-concepts/scripts/sla-calc.sh downtime|serial|parallel <sla%>...`
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/sla-calc.sh serial 99.95 99.9 99.9    # 99.7502% — matches Microsoft's 99.75% example
+bash phase-1-cloud-concepts/scripts/sla-calc.sh parallel 99.9 99.9        # 99.9999%
+```
+
+**Gotchas**
+- The SLA covers the Azure service, not your application, code or configuration.
+- Conditions matter: one VM in an availability set doesn't get 99.95%; disk type decides a single VM's SLA.
+- The remedy is a service credit you claim, not compensation for business losses.
+- Preview services and some free tiers have no SLA.
+- The parallel formula assumes independent failures; Microsoft's published SLA (e.g. 99.99% for zones) is the actual promise.
+
+
+
+## Step 6 — SLA and composite SLA
+
+> An SLA is Microsoft's monthly uptime promise for one service, with conditions and a service-credit remedy; combining services in series lowers the overall SLA, adding redundancy in parallel raises it.
+
+```mermaid
+flowchart LR
+  subgraph Series["Series — multiply (goes down)"]
+    U1["User"] --> W["Web VM 99.9%"] --> D["Database 99.99%"]
+  end
+  subgraph Parallel["Parallel — 1 − product of failures (goes up)"]
+    U2["User"] --> V1["VM zone 1 99.9%"]
+    U2 --> V2["VM zone 2 99.9%"]
+  end
+```
+
+| SLA | Downtime / month (730 h) |
+|---|---|
+| 99% | 7.3 h |
+| 99.9% | 43.8 min |
+| 99.95% | 21.9 min |
+| 99.99% | 4.4 min |
+
+| VM deployment | SLA |
+|---|---|
+| Single VM, Standard HDD | 95% |
+| Single VM, Standard SSD | 99.5% |
+| Single VM, Premium SSD / Ultra | 99.9% |
+| 2+ VMs, availability set | 99.95% |
+| 2+ VMs, 2+ availability zones | 99.99% |
+
+| Composite | Formula | Example | Result |
+|---|---|---|---|
+| Series | SLA₁ × SLA₂ × … | 99.9% × 99.99% | 99.89% |
+| Parallel | 1 − (1−SLA₁) × (1−SLA₂) | 99.9% ‖ 99.9% | 99.9999% (theoretical) |
+
+Script: `phase-1-cloud-concepts/scripts/sla-calc.sh downtime|serial|parallel <sla%>...`
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/sla-calc.sh serial 99.95 99.9 99.9    # 99.7502% — matches Microsoft's 99.75% example
+bash phase-1-cloud-concepts/scripts/sla-calc.sh parallel 99.9 99.9        # 99.9999%
+```
+
+**Gotchas**
+- The SLA covers the Azure service, not your application, code or configuration.
+- Conditions matter: one VM in an availability set doesn't get 99.95%; disk type decides a single VM's SLA.
+- The remedy is a service credit you claim, not compensation for business losses.
+- Preview services and some free tiers have no SLA.
+- The parallel formula assumes independent failures; Microsoft's published SLA (e.g. 99.99% for zones) is the actual promise.
