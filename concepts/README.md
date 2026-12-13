@@ -8,7 +8,7 @@
 |---|---|
 | [Cloud computing](cloud-computing.md) | ✅ |
 | IaaS / PaaS / SaaS | ⬜ |
-| Shared responsibility | ⬜ |
+| [Shared responsibility](shared-responsibility.md) | ✅ |
 | Deployment models | ⬜ |
 | CapEx vs OpEx | ⬜ |
 | TCO | ⬜ |

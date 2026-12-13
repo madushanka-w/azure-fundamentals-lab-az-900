@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" font-family="Segoe UI, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="840" height="600" fill="#ffffff"/>
+<text x="420" y="32" text-anchor="middle" font-size="18" font-weight="600" fill="#1f1f1f">Shared responsibility: who secures what?</text>
+<text x="420" y="54" text-anchor="middle" font-size="12" fill="#5f5e5a">Based on Microsoft's shared responsibility model</text>
+<text x="362" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#1f1f1f">On-premises</text>
+<text x="495" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#1f1f1f">IaaS</text>
+<text x="628" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#1f1f1f">PaaS</text>
+<text x="761" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#1f1f1f">SaaS</text>
+<line x1="24" y1="92" x2="816" y2="92" stroke="#D3D1C7" stroke-width="1"/>
+<text x="24" y="106" font-size="12" font-weight="600" fill="#5f5e5a">Always yours, in every model</text>
+<text x="285" y="134" text-anchor="end" font-size="13" fill="#2c2c2a">Information and data</text>
+<rect x="300" y="112" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="112" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="112" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="628" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="699" y="112" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="761" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<text x="285" y="174" text-anchor="end" font-size="13" fill="#2c2c2a">Devices (phones, PCs)</text>
+<rect x="300" y="152" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="152" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="152" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="628" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="699" y="152" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="761" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<text x="285" y="214" text-anchor="end" font-size="13" fill="#2c2c2a">Accounts and identities</text>
+<rect x="300" y="192" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="192" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="192" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="628" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="699" y="192" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="761" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<line x1="24" y1="232" x2="816" y2="232" stroke="#D3D1C7" stroke-width="1"/>
+<text x="24" y="246" font-size="12" font-weight="600" fill="#5f5e5a">Depends on the service model</text>
+<text x="285" y="274" text-anchor="end" font-size="13" fill="#2c2c2a">Identity and directory infrastructure</text>
+<rect x="300" y="252" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="252" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="252" width="125" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.1"/>
+<text x="628" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#633806">Shared</text>
+<rect x="699" y="252" width="125" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.1"/>
+<text x="761" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#633806">Shared</text>
+<text x="285" y="314" text-anchor="end" font-size="13" fill="#2c2c2a">Applications</text>
+<rect x="300" y="292" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="292" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="292" width="125" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.1"/>
+<text x="628" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="#633806">Shared</text>
+<rect x="699" y="292" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="314" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<text x="285" y="354" text-anchor="end" font-size="13" fill="#2c2c2a">Network controls</text>
+<rect x="300" y="332" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="332" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="332" width="125" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.1"/>
+<text x="628" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="#633806">Shared</text>
+<rect x="699" y="332" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="354" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<text x="285" y="394" text-anchor="end" font-size="13" fill="#2c2c2a">Operating system</text>
+<rect x="300" y="372" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="394" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="372" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="495" y="394" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="566" y="372" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="628" y="394" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="699" y="372" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="394" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<line x1="24" y1="412" x2="816" y2="412" stroke="#D3D1C7" stroke-width="1"/>
+<text x="24" y="426" font-size="12" font-weight="600" fill="#5f5e5a">Always Microsoft's once you are in the cloud</text>
+<text x="285" y="454" text-anchor="end" font-size="13" fill="#2c2c2a">Physical hosts</text>
+<rect x="300" y="432" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="454" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="432" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="495" y="454" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="566" y="432" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="628" y="454" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="699" y="432" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="454" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<text x="285" y="494" text-anchor="end" font-size="13" fill="#2c2c2a">Physical network</text>
+<rect x="300" y="472" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="494" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="472" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="495" y="494" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="566" y="472" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="628" y="494" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="699" y="472" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="494" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<text x="285" y="534" text-anchor="end" font-size="13" fill="#2c2c2a">Physical datacenter</text>
+<rect x="300" y="512" width="125" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="362" y="534" text-anchor="middle" font-size="12" font-weight="600" fill="#3C3489">You</text>
+<rect x="433" y="512" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="495" y="534" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="566" y="512" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="628" y="534" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="699" y="512" width="125" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="761" y="534" text-anchor="middle" font-size="12" font-weight="600" fill="#085041">Microsoft</text>
+<rect x="250" y="566" width="16" height="16" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="274" y="579" font-size="12" fill="#2c2c2a">You</text>
+<rect x="370" y="566" width="16" height="16" rx="3" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="394" y="579" font-size="12" fill="#2c2c2a">Shared</text>
+<rect x="490" y="566" width="16" height="16" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="514" y="579" font-size="12" fill="#2c2c2a">Microsoft</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4ZjkwYThkYy1hYWZkLTQ1N2ItYWExZC1kNTg4ZjJjOWZmN2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLtidxzN7/zYI8BSF0pW06AAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1NjQ4ODdmZS0zNzE1LTRlNmEtYTQwNS0yYTE0MzcyZTk0ODRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+HcEQO0BDaWGgrmoMFxKVQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOq77AbC6V5n+/mKzNJiZmCBtc3GSyWQY71Ip9UAoCyWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKpiaN8YoTktzvGGJNqzJoYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKaJPLesyQmFC9g5u5dZkaqzu/+Bd+x5PoB3+W+Q8d2uZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxFZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjhmOTBhOGRjLWFhZmQtNDU3Yi1hYTFkLWQ1ODhmMmM5ZmY3Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFkYTdlMDRlLWIwMDctNDU5YS1iYTdkLTRjZmM3ODU0MGM1ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA6rvsBsLpXmf7+YrM0mJmYIG1zcZLJZBjvUin1QCgLJaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfNK2IrjTNb6t1R3j0+q5Z2rNQ1OgYNDkDTLakpjsv82iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggYIP0EYsHmuy17VekG3EJOqnHK6JxnmcvVAvUc8uGcM10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQB0ZrTlXMWJJzywvUFnbvrfa+mMYH/LlPl0BGNoNFRgTOJaTTxX/b7mgl1fTq6CVQ+X9n4uXN/rQ2b5cNFoBYd8=</c2pa:manifest></metadata></svg>
