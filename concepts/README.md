@@ -7,9 +7,9 @@
 | Topic | Status |
 |---|---|
 | [Cloud computing](cloud-computing.md) | ✅ |
-| IaaS / PaaS / SaaS | ⬜ |
+| [IaaS / PaaS / SaaS](service-models.md) | ✅ |
 | [Shared responsibility](shared-responsibility.md) | ✅ |
-| Deployment models | ⬜ |
+| [Deployment models](deployment-models.md) | ✅ |
 | CapEx vs OpEx | ⬜ |
 | TCO | ⬜ |
 | High availability | ⬜ |
