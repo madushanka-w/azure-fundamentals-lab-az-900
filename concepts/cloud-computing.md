@@ -6,6 +6,8 @@
 
 Before the cloud, a company that needed a server had to buy one, wait for delivery, rack it, power it, cool it, patch it and replace it after a few years — and pay for all of it whether the server was busy or idle. Cloud computing turns that into a service: ask for a server, get it in minutes, delete it when done, pay for the minutes in between. The provider (Microsoft, for Azure) owns and runs the datacenters; you use what you need.
 
+![Getting one server on-premises versus in the cloud](images/cloud-computing-before-after.svg)
+
 ## The five essential characteristics
 
 The widely used NIST definition says a service is "cloud" when it has all five:

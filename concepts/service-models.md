@@ -32,12 +32,7 @@ Read it left to right: each step hands one more layer to the provider. Whatever 
 
 ## Picture
 
-```mermaid
-flowchart LR
-  ON["On-premises<br/>you run everything"] --> IAAS["IaaS<br/>rent the hardware"] --> PAAS["PaaS<br/>rent the platform"] --> SAAS["SaaS<br/>rent the software"]
-  ON -. "more control" .-> ON
-  SAAS -. "less to manage" .-> SAAS
-```
+![Service models from more control to less to manage, with the share of layers you manage](images/service-models-spectrum.svg)
 
 **The trade-off:** moving right means less work and faster delivery, but fewer settings you can change. Moving left means full control, but you patch, scale and secure more yourself.
 
@@ -65,6 +60,8 @@ flowchart LR
 - **PaaS isn't "no security work".** The provider patches the platform; you still protect your code, data, keys and access.
 - **A service can be IaaS or PaaS depending on how you use it.** SQL Server on a VM is IaaS; Azure SQL Database is PaaS — same database engine, different model.
 - **Not always "PaaS is better".** IaaS fits apps that need a specific OS setting, custom software, or a lift-and-shift move from on-premises without code changes.
+
+![SQL Server on a VM (IaaS) versus Azure SQL Database (PaaS): who manages each layer](images/service-models-sql-example.svg)
 
 ## Related
 
