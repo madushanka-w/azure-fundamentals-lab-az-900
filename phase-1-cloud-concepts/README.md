@@ -286,3 +286,46 @@ bash phase-1-cloud-concepts/scripts/sla-calc.sh parallel 99.9 99.9        # 99.9
 - The remedy is a service credit you claim, not compensation for business losses.
 - Preview services and some free tiers have no SLA.
 - The parallel formula assumes independent failures; Microsoft's published SLA (e.g. 99.99% for zones) is the actual promise.
+
+
+
+## Step 7 — Azure Marketplace and Azure Hybrid Benefit
+
+> Explored how Marketplace VM images are addressed (publisher → offer → SKU → version) and priced, and calculated what Azure Hybrid Benefit removes from a Windows VM's price.
+
+```mermaid
+flowchart LR
+  P["Publisher<br/>Canonical"] --> O["Offer<br/>ubuntu-24_04-lts"] --> S["SKU<br/>server"] --> V["Version<br/>latest"]
+```
+
+| Marketplace pricing model | Meaning |
+|---|---|
+| Free | Pay only for the Azure resources it runs on |
+| BYOL | Bring your own licence; pay for infrastructure |
+| Pay-as-you-go | Software charge added to the Azure bill per hour |
+| Subscription | Monthly/annual (typical for SaaS) |
+| Free trial | Try before being charged |
+
+| Hybrid Benefit (`Standard_D2s_v5`, Southeast Asia, 730 h) | USD/month |
+|---|---|
+| Windows, licence included | $154.76 |
+| Compute only (Linux price ≈ Windows with AHB) | $87.60 |
+| Licence part removed by AHB | $67.16 (43 %) |
+
+Script: `phase-1-cloud-concepts/scripts/explore-images-and-licensing.sh [region] [vm-size]`
+
+**Verify**
+
+```bash
+bash phase-1-cloud-concepts/scripts/explore-images-and-licensing.sh
+```
+
+Image URN `Canonical:ubuntu-24_04-lts:server:latest` resolves to a version; AHB figures match the pricing calculator's "License included" vs "Azure Hybrid Benefit" within rounding.
+
+**Gotchas**
+- Marketplace items are billed on the Azure invoice; some third-party images require accepting publisher terms first.
+- Hybrid Benefit needs eligible licences (Windows Server with Software Assurance or a Windows Server subscription; also SQL Server, RHEL, SUSE) — never enable it without one.
+- AHB removes the licence part only; compute, disks, IPs and data transfer are still charged.
+- `az vm image list` shows an offline list of popular aliases; add `--all` for the live Marketplace (slow).
+- An offer holds many SKUs: `-arm64` = ARM CPUs, `-gen1` = older BIOS-boot VMs, `ubuntu-pro` = paid extended support, `cvm` = confidential VMs.
+- `plan: null` on an image means no extra publisher terms or software charge.
