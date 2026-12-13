@@ -31,6 +31,8 @@ The widely used NIST definition says a service is "cloud" when it has all five:
 
 ## Picture
 
+![Cloud computing: you request resources over the internet from shared datacenters and pay for metered usage](images/cloud-computing.svg)
+
 ```mermaid
 flowchart LR
   subgraph You["You"]
