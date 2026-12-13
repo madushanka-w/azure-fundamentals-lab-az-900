@@ -21,10 +21,13 @@ lab_tags() {
   local phase="${1:-}"
   local managed_by="${2:-cli}"
 
+  # Quality check 1: is the phase written correctly?
   if [[ ! "$phase" =~ ^phase-[0-7]$ ]]; then
     echo "lab_tags: phase must be phase-0 … phase-7 (got '${phase}')" >&2
     return 1
   fi
+
+  # Quality check 2: is managedBy allowed?
   if [[ " ${LAB_MANAGED_BY[*]} " != *" ${managed_by} "* ]]; then
     echo "lab_tags: managedBy must be one of: ${LAB_MANAGED_BY[*]} (got '${managed_by}')" >&2
     return 1
