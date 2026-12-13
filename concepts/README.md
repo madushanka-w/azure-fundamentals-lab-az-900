@@ -10,7 +10,7 @@
 | [IaaS / PaaS / SaaS](service-models.md) | ✅ |
 | [Shared responsibility](shared-responsibility.md) | ✅ |
 | [Deployment models](deployment-models.md) | ✅ |
-| CapEx vs OpEx | ⬜ |
+| [CapEx vs OpEx](capex-vs-opex.md) | ✅ |
 | TCO | ⬜ |
 | High availability | ⬜ |
 | Scalability | ⬜ |
