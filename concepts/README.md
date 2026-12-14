@@ -16,7 +16,7 @@
 | 08 | [Scalability](08-scalability.md) | ✅ |
 | 09 | [Elasticity](09-elasticity.md) | ✅ |
 | 10 | [Fault tolerance](10-fault-tolerance.md) | ✅ |
-| 11 | Durability | ⬜ |
+| 11 | [Durability](11-durability.md) | ✅ |
 | 12 | BCP / DR | ⬜ |
 | 13 | Evolution of compute | ⬜ |
 
