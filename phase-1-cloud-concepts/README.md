@@ -18,6 +18,8 @@ Full standard: [docs/naming-and-tagging.md](../docs/naming-and-tagging.md)
 
 **Gotchas:** tags aren't inherited; `--tags` on `update` replaces all tags; tag values are case-sensitive; cost data shows tags only after they're applied.
 
+<br>
+<br>
 
 ## Step 2 — Management group hierarchy
 
@@ -27,14 +29,6 @@ Full standard: [docs/naming-and-tagging.md](../docs/naming-and-tagging.md)
   <img src="diagrams/management-group-hierarchy.jpg" alt="Management group hierarchy" width="380">
 </p>
 
-```mermaid
-flowchart TD
-  T["Tenant Root Group<br/>ID = tenant ID"] --> MG["mg-lab<br/>display name: Lab"]
-  MG --> SUB["Azure subscription 1"]
-  SUB --> RG["Resource groups"]
-  RG --> R["Resources"]
-  MG -. "Policy + RBAC inherited downward" .-> R
-```
 
 | Setting | Value | Why |
 |---|---|---|
@@ -63,19 +57,17 @@ Portal → Management groups shows Tenant Root Group → Lab → Azure subscript
 - Up to 6 levels of management groups below the root.
 - Inheritance only flows downward: an assignment on `mg-lab` reaches the subscription, its resource groups and resources.
 
+<br>
+<br>
 
 ## Step 3 — Resource groups + teardown
 
 > Four tagged resource groups, one per layer, created by an idempotent script and removed by a shared teardown script that finds everything tagged `project=az900-lab`.
 
-```mermaid
-flowchart TD
-  MG["mg-lab"] --> SUB["Azure subscription 1"]
-  SUB --> N["rg-network<br/>Phase 2"]
-  SUB --> C["rg-compute<br/>Phase 3"]
-  SUB --> D["rg-data<br/>Phase 4"]
-  SUB --> M["rg-mgmt<br/>Phases 5–6"]
-```
+<p align="center">
+  <img src="diagrams/resource-groups.jpg" alt="Management group hierarchy" width="500">
+</p>
+
 
 | Setting | Value | Why |
 |---|---|---|
@@ -102,6 +94,8 @@ bash scripts/teardown.sh                                         # [OK] Nothing 
 - A group's region is only where its metadata lives; its resources can be in other regions.
 - Teardown only finds groups tagged `project=az900-lab`; Azure-created groups like `NetworkWatcherRG` stay (free).
 
+<br>
+<br>
 
 ## Step 4 — Regions, region pairs, availability zones
 
@@ -149,6 +143,8 @@ Portal → Virtual machines → Create: Region list, and Availability options �
 - Prices differ between regions; check the pricing calculator per region (Step 5).
 - `az vm list-skus` hides sizes your subscription can't use; add `--all` to see them with their `restrictions`. `az vm list-sizes` shows only the region catalogue, not what you're allowed to deploy.
 
+<br>
+<br>
 
 ## Step 5 — Pricing and TCO
 
@@ -188,6 +184,8 @@ The Southeast Asia 730 h figure matches the calculator within rounding.
 - Price and availability are separate: a region can list a price for a size your subscription can't deploy.
 - In bash double quotes, `$filter` is read as a variable — write `\$filter` for the API parameter.
 
+<br>
+<br>
 
 ## Step 6 — SLA and composite SLA
 
@@ -240,60 +238,8 @@ bash phase-1-cloud-concepts/scripts/sla-calc.sh parallel 99.9 99.9        # 99.9
 - Preview services and some free tiers have no SLA.
 - The parallel formula assumes independent failures; Microsoft's published SLA (e.g. 99.99% for zones) is the actual promise.
 
-
-
-## Step 6 — SLA and composite SLA
-
-> An SLA is Microsoft's monthly uptime promise for one service, with conditions and a service-credit remedy; combining services in series lowers the overall SLA, adding redundancy in parallel raises it.
-
-```mermaid
-flowchart LR
-  subgraph Series["Series — multiply (goes down)"]
-    U1["User"] --> W["Web VM 99.9%"] --> D["Database 99.99%"]
-  end
-  subgraph Parallel["Parallel — 1 − product of failures (goes up)"]
-    U2["User"] --> V1["VM zone 1 99.9%"]
-    U2 --> V2["VM zone 2 99.9%"]
-  end
-```
-
-| SLA | Downtime / month (730 h) |
-|---|---|
-| 99% | 7.3 h |
-| 99.9% | 43.8 min |
-| 99.95% | 21.9 min |
-| 99.99% | 4.4 min |
-
-| VM deployment | SLA |
-|---|---|
-| Single VM, Standard HDD | 95% |
-| Single VM, Standard SSD | 99.5% |
-| Single VM, Premium SSD / Ultra | 99.9% |
-| 2+ VMs, availability set | 99.95% |
-| 2+ VMs, 2+ availability zones | 99.99% |
-
-| Composite | Formula | Example | Result |
-|---|---|---|---|
-| Series | SLA₁ × SLA₂ × … | 99.9% × 99.99% | 99.89% |
-| Parallel | 1 − (1−SLA₁) × (1−SLA₂) | 99.9% ‖ 99.9% | 99.9999% (theoretical) |
-
-Script: `phase-1-cloud-concepts/scripts/sla-calc.sh downtime|serial|parallel <sla%>...`
-
-**Verify**
-
-```bash
-bash phase-1-cloud-concepts/scripts/sla-calc.sh serial 99.95 99.9 99.9    # 99.7502% — matches Microsoft's 99.75% example
-bash phase-1-cloud-concepts/scripts/sla-calc.sh parallel 99.9 99.9        # 99.9999%
-```
-
-**Gotchas**
-- The SLA covers the Azure service, not your application, code or configuration.
-- Conditions matter: one VM in an availability set doesn't get 99.95%; disk type decides a single VM's SLA.
-- The remedy is a service credit you claim, not compensation for business losses.
-- Preview services and some free tiers have no SLA.
-- The parallel formula assumes independent failures; Microsoft's published SLA (e.g. 99.99% for zones) is the actual promise.
-
-
+<br>
+<br>
 
 ## Step 7 — Azure Marketplace and Azure Hybrid Benefit
 
