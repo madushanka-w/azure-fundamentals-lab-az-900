@@ -13,7 +13,7 @@
 | 05 | [CapEx vs OpEx](05-capex-vs-opex.md) | ✅ |
 | 06 | [TCO](06-tco.md) | ✅ |
 | 07 | [High availability](07-high-availability.md) | ✅ |
-| 08 | Scalability | ⬜ |
+| 08 | [Scalability](08-scalability.md) | ✅ |
 | 09 | Elasticity | ⬜ |
 | 10 | Fault tolerance | ⬜ |
 | 11 | Durability | ⬜ |
