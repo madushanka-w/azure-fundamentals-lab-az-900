@@ -1,24 +1,24 @@
 # Concepts
 
-> One-pagers for AZ-900 topics that are learned, not built.
+> One-pagers for AZ-900 topics that are learned, not built. Read them in order — each builds on the ones before.
 
 ## Phase 1 — Cloud concepts
 
-| Topic | Status |
-|---|---|
-| [Cloud computing](cloud-computing.md) | ✅ |
-| [IaaS / PaaS / SaaS](service-models.md) | ✅ |
-| [Shared responsibility](shared-responsibility.md) | ✅ |
-| [Deployment models](deployment-models.md) | ✅ |
-| [CapEx vs OpEx](capex-vs-opex.md) | ✅ |
-| TCO | ⬜ |
-| High availability | ⬜ |
-| Scalability | ⬜ |
-| Elasticity | ⬜ |
-| Fault tolerance | ⬜ |
-| Durability | ⬜ |
-| BCP / DR | ⬜ |
-| Evolution of compute | ⬜ |
+| # | Topic | Status |
+|---|---|---|
+| 01 | [Cloud computing](01-cloud-computing.md) | ✅ |
+| 02 | [IaaS / PaaS / SaaS](02-service-models.md) | ✅ |
+| 03 | [Shared responsibility](03-shared-responsibility.md) | ✅ |
+| 04 | [Deployment models](04-deployment-models.md) | ✅ |
+| 05 | [CapEx vs OpEx](05-capex-vs-opex.md) | ✅ |
+| 06 | TCO | ⬜ |
+| 07 | High availability | ⬜ |
+| 08 | Scalability | ⬜ |
+| 09 | Elasticity | ⬜ |
+| 10 | Fault tolerance | ⬜ |
+| 11 | Durability | ⬜ |
+| 12 | BCP / DR | ⬜ |
+| 13 | Evolution of compute | ⬜ |
 
 ## Other topics
 

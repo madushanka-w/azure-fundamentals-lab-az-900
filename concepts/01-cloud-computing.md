@@ -25,11 +25,11 @@ The widely used NIST definition says a service is "cloud" when it has all five:
 | Benefit | Meaning |
 |---|---|
 | **Speed** | Resources in minutes instead of weeks |
-| **Pay for use** | No large upfront purchase — see [CapEx vs OpEx](capex-vs-opex.md) |
-| **Scale** | Grow and shrink with demand — see [scalability](scalability.md) and [elasticity](elasticity.md) |
-| **Reliability** | Built-in redundancy across zones and regions — see [high availability](high-availability.md) |
+| **Pay for use** | No large upfront purchase — see [CapEx vs OpEx](05-capex-vs-opex.md) |
+| **Scale** | Grow and shrink with demand — see [scalability](08-scalability.md) and [elasticity](09-elasticity.md) |
+| **Reliability** | Built-in redundancy across zones and regions — see [high availability](07-high-availability.md) |
 | **Global reach** | Deploy close to users in dozens of regions |
-| **Less to manage** | The provider runs the datacenter — see [shared responsibility](shared-responsibility.md) |
+| **Less to manage** | The provider runs the datacenter — see [shared responsibility](03-shared-responsibility.md) |
 
 ## Picture
 
@@ -67,4 +67,4 @@ flowchart LR
 
 ## Related
 
-[Service models](service-models.md) · [Shared responsibility](shared-responsibility.md) · [Deployment models](deployment-models.md) · [CapEx vs OpEx](capex-vs-opex.md)
+[Service models](02-service-models.md) · [Shared responsibility](03-shared-responsibility.md) · [Deployment models](04-deployment-models.md) · [CapEx vs OpEx](05-capex-vs-opex.md)

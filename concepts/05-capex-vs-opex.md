@@ -26,7 +26,7 @@ How each is taxed and recorded depends on the country and the company's accounta
 ![Buying capacity in advance versus renting what you need](images/capex-vs-opex-capacity.svg)
 
 - **On-premises (left):** you buy for the peak you expect. Most of the time, part of that capacity sits **unused** (amber) — already paid for. When demand outgrows it, you're **short** (red) until more servers are bought and installed.
-- **Cloud (right):** you add or remove resources as demand changes, so you pay for close to what you use — see [elasticity](elasticity.md).
+- **Cloud (right):** you add or remove resources as demand changes, so you pay for close to what you use — see [elasticity](09-elasticity.md).
 
 ## The consumption-based model
 
@@ -51,11 +51,11 @@ The flip side: a forgotten resource keeps charging. Budgets, alerts and Cost Man
 
 ## Common confusions
 
-- **OpEx isn't automatically cheaper.** It's cheaper when usage changes or is low. A workload that runs flat-out 24/7 for years may cost less with reservations — or even on-premises; that's what [TCO](tco.md) comparisons are for.
+- **OpEx isn't automatically cheaper.** It's cheaper when usage changes or is low. A workload that runs flat-out 24/7 for years may cost less with reservations — or even on-premises; that's what [TCO](06-tco.md) comparisons are for.
 - **Reserved instances are not CapEx.** You don't own anything; you commit to pay for usage at a lower rate.
 - **"Consumption-based" doesn't mean "free when idle".** A *stopped* VM still pays for its disk; only *deleted* resources stop charging completely.
-- **Moving to the cloud doesn't remove all CapEx.** Laptops, office networks and on-premises systems that stay (see [hybrid](deployment-models.md)) are still bought up front.
+- **Moving to the cloud doesn't remove all CapEx.** Laptops, office networks and on-premises systems that stay (see [hybrid](04-deployment-models.md)) are still bought up front.
 
 ## Related
 
-[TCO](tco.md) · [Cloud computing](cloud-computing.md) · [Elasticity](elasticity.md) · [Scalability](scalability.md) · [Deployment models](deployment-models.md)
+[TCO](06-tco.md) · [Cloud computing](01-cloud-computing.md) · [Elasticity](09-elasticity.md) · [Scalability](08-scalability.md) · [Deployment models](04-deployment-models.md)

@@ -16,7 +16,7 @@ A common mistake is to think "it's in the cloud, so Microsoft keeps it safe". Mi
 | **Depends on the model** | Identity and directory infrastructure · applications · network controls · operating system | The further you move from IaaS towards SaaS, the more Microsoft takes over (some areas are shared) |
 | **Microsoft's in the cloud** | Physical hosts · physical network · physical datacenter | As soon as you use any Azure service, these are Microsoft's job |
 
-This is the [service models](service-models.md) "who manages which layer" picture, seen from a **security** angle.
+This is the [service models](02-service-models.md) "who manages which layer" picture, seen from a **security** angle.
 
 ### Reading the middle band
 
@@ -53,6 +53,6 @@ The pattern: anything about **your data, your accounts, your settings** is yours
 
 ## Related
 
-[Service models](service-models.md) · [Cloud computing](cloud-computing.md) · [Deployment models](deployment-models.md)
+[Service models](02-service-models.md) · [Cloud computing](01-cloud-computing.md) · [Deployment models](04-deployment-models.md)
 
 Source: [Microsoft — Shared responsibility in the cloud](https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility)

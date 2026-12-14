@@ -28,7 +28,7 @@
 | Servers, storage, networking | You | Provider | Provider | Provider |
 | Physical datacenter | You | Provider | Provider | Provider |
 
-Read it left to right: each step hands one more layer to the provider. Whatever the model, **your data and who can access it stay yours** — see [shared responsibility](shared-responsibility.md).
+Read it left to right: each step hands one more layer to the provider. Whatever the model, **your data and who can access it stay yours** — see [shared responsibility](03-shared-responsibility.md).
 
 ## Picture
 
@@ -65,4 +65,4 @@ Read it left to right: each step hands one more layer to the provider. Whatever 
 
 ## Related
 
-[Cloud computing](cloud-computing.md) · [Shared responsibility](shared-responsibility.md) · [Evolution of compute](evolution-of-compute.md) · [CapEx vs OpEx](capex-vs-opex.md)
+[Cloud computing](01-cloud-computing.md) · [Shared responsibility](03-shared-responsibility.md) · [Evolution of compute](13-evolution-of-compute.md) · [CapEx vs OpEx](05-capex-vs-opex.md)
