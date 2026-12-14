@@ -14,7 +14,7 @@
 | 06 | [TCO](06-tco.md) | ✅ |
 | 07 | [High availability](07-high-availability.md) | ✅ |
 | 08 | [Scalability](08-scalability.md) | ✅ |
-| 09 | Elasticity | ⬜ |
+| 09 | [Elasticity](09-elasticity.md) | ✅ |
 | 10 | Fault tolerance | ⬜ |
 | 11 | Durability | ⬜ |
 | 12 | BCP / DR | ⬜ |
