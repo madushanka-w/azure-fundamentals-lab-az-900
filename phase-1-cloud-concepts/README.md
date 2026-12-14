@@ -2,6 +2,8 @@
 
 > Defined one naming pattern and five required tags for the whole lab, plus a shared script that applies them and a checker that audits them.
 
+![Phase 1 overview](diagrams/phase-1.excalidraw.svg)
+
 Full standard: [docs/naming-and-tagging.md](../docs/naming-and-tagging.md)
 
 | Item | Value |
