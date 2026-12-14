@@ -11,7 +11,7 @@
 | 03 | [Shared responsibility](03-shared-responsibility.md) | ✅ |
 | 04 | [Deployment models](04-deployment-models.md) | ✅ |
 | 05 | [CapEx vs OpEx](05-capex-vs-opex.md) | ✅ |
-| 06 | TCO | ⬜ |
+| 06 | [TCO](06-tco.md) | ✅ |
 | 07 | High availability | ⬜ |
 | 08 | Scalability | ⬜ |
 | 09 | Elasticity | ⬜ |
