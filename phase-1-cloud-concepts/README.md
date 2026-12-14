@@ -23,6 +23,10 @@ Full standard: [docs/naming-and-tagging.md](../docs/naming-and-tagging.md)
 
 > Created `mg-lab` under the Tenant Root Group and moved the subscription into it, so Policy and RBAC assigned once at `mg-lab` (Phases 5–6) are inherited by everything below.
 
+<p align="center">
+  <img src="diagrams/management-group-hierarchy.jpg" alt="Management group hierarchy" width="380">
+</p>
+
 ```mermaid
 flowchart TD
   T["Tenant Root Group<br/>ID = tenant ID"] --> MG["mg-lab<br/>display name: Lab"]
