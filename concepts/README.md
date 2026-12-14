@@ -18,7 +18,7 @@
 | 10 | [Fault tolerance](10-fault-tolerance.md) | ✅ |
 | 11 | [Durability](11-durability.md) | ✅ |
 | 12 | [BCP & DR](12-bcp-dr.md) | ✅ |
-| 13 | Evolution of compute | ⬜ |
+| 13 | [Evolution of compute](13-evolution-of-compute.md) | ✅ |
 
 ## Other topics
 
