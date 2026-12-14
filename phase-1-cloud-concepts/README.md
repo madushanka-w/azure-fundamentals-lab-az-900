@@ -65,7 +65,7 @@ Portal → Management groups shows Tenant Root Group → Lab → Azure subscript
 > Four tagged resource groups, one per layer, created by an idempotent script and removed by a shared teardown script that finds everything tagged `project=az900-lab`.
 
 <p align="center">
-  <img src="diagrams/resource-groups.jpg" alt="Management group hierarchy" width="500">
+  <img src="diagrams/resource-groups.jpg" alt="Resource Groups" width="500">
 </p>
 
 
@@ -101,15 +101,10 @@ bash scripts/teardown.sh                                         # [OK] Nothing 
 
 > Mapped the lab region: Southeast Asia (Singapore), paired with East Asia (Hong Kong). The region offers `Standard_B1s` in zones 1–3, but this free-trial subscription is blocked from using it there.
 
-```mermaid
-flowchart TD
-  G["Geography: Asia Pacific"] --> SEA["Southeast Asia<br/>Singapore"]
-  G --> EA["East Asia<br/>Hong Kong"]
-  SEA <-. "region pair" .-> EA
-  SEA --> Z1["Zone 1"]
-  SEA --> Z2["Zone 2"]
-  SEA --> Z3["Zone 3"]
-```
+<p align="center">
+  <img src="diagrams/regions-region_pairs-availability_zones.jpg" alt="regions-region_pairs-availability_zones" width="600">
+</p>
+
 
 | Concept | Lab finding | Protects against |
 |---|---|---|
