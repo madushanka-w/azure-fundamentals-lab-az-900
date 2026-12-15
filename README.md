@@ -47,7 +47,7 @@ flowchart LR
 ## Cost guardrails
 
 - Azure Free account, **$10 monthly budget alert** on the subscription
-- Region: **Southeast Asia**; smallest SKUs (B1s VMs), free tiers wherever possible
+- Region: **East Asia** (`eastasia`) from Phase 2 (Phase 0–1: Southeast Asia, where small VM sizes are blocked for this subscription); lab VM size `Standard_B2ats_v2` (B1s is end-of-life), free tiers wherever possible
 - **Every resource group is deleted at the end of every session** — see [cost-log.md](cost-log.md)
 - Expensive services are built briefly or documented as concept-only
 

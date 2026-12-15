@@ -145,7 +145,7 @@ flowchart LR
 
 | Setting | Value | Why |
 |---|---|---|
-| `az config defaults.location` | `southeastasia` | Enforces the lab region when `--location` is forgotten |
+| `az config defaults.location` | `southeastasia` (Phase 0–1) → `eastasia` from Phase 2 | Enforces the lab region when `--location` is forgotten |
 | Az module scope | CurrentUser | No admin rights, no system-wide changes |
 | Terraform | Deferred to Phase 7 | Save disk until needed |
 

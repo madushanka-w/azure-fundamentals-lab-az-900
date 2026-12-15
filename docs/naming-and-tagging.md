@@ -40,7 +40,7 @@ flowchart TD
 | Setting | Choice | Why |
 |---|---|---|
 | Environment in name | No | One environment (`lab`), carried in the `env` tag |
-| Region in name | No | One region (`southeastasia`), already stored in each resource's `location` |
+| Region in name | No | One working region (`eastasia` from Phase 2; `southeastasia` in Phase 0–1), already stored in each resource's `location` |
 | Case / separator | Lowercase, hyphens | Some types require lowercase; one rule for everything |
 | Global suffix | Fixed 4 hex chars | Scripts produce the same names on every rerun |
 | Trade-off | — | Organisations with several environments and regions put them in names (`vm-web-prod-sea-001`), because names appear where tags don't (DNS, logs, alerts) |
