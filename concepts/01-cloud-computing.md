@@ -35,18 +35,6 @@ The widely used NIST definition says a service is "cloud" when it has all five:
 
 ![Cloud computing: you request resources over the internet from shared datacenters and pay for metered usage](images/cloud-computing.svg)
 
-```mermaid
-flowchart LR
-  subgraph You["You"]
-    P["Portal / CLI / IaC"]
-  end
-  subgraph Provider["Cloud provider (Azure)"]
-    API["Azure Resource Manager"]
-    DC["Datacenters in regions<br/>shared hardware"]
-  end
-  P -- "request over the internet<br/>(on-demand, self-service)" --> API --> DC
-  DC -- "usage metered → monthly bill" --> P
-```
 
 ## Where I've seen it in this lab
 
