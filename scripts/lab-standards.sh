@@ -7,7 +7,10 @@
 LAB_PROJECT="az900-lab"
 LAB_ENV="lab"
 LAB_OWNER="madushanka"
-LAB_LOCATION="southeastasia"
+
+# Phase 0–1 used southeastasia; from Phase 2 eastasia (small VM sizes blocked in SEA for this subscription)
+LAB_LOCATION="eastasia"
+
 LAB_SUFFIX="973f"   # 4 hex chars for globally unique names; generate once: openssl rand -hex 2
 LAB_REQUIRED_TAGS=(project phase env owner managedBy)
 LAB_MANAGED_BY=(portal cli bicep terraform)
