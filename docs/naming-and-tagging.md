@@ -92,7 +92,7 @@ Rules: keys in camelCase, values in lowercase, applied **at creation** to every 
 | File | What it does |
 |---|---|
 | `scripts/lab-standards.sh` | Shared values + `lab_tags <phase-N> [managedBy]` (validates both). Sourced by every phase |
-| `phase-1-cloud-concepts/scripts/check-tags.sh` | Lists resource groups (or `--resources`) with missing or wrong tags; exit code 1 on failure |
+| `phase-1-cloud-concepts/scripts/check-tags.sh` | Checks resource groups **and** resources by default (`--groups` / `--resources` for one); reports how many were checked; exit code 1 on failure |
 
 ```bash
 source "$(git rev-parse --show-toplevel)/scripts/lab-standards.sh"
@@ -106,8 +106,9 @@ Enforcement comes in Phase 6: Azure Policy to **require** tags and **inherit** t
 ## Verify
 
 ```bash
-bash phase-1-cloud-concepts/scripts/check-tags.sh               # [OK]
-bash phase-1-cloud-concepts/scripts/check-tags.sh --resources
+bash phase-1-cloud-concepts/scripts/check-tags.sh               # RGs + resources → [OK] N … checked
+bash phase-1-cloud-concepts/scripts/check-tags.sh --groups      # resource groups only
+bash phase-1-cloud-concepts/scripts/check-tags.sh --resources   # resources only
 az group list --tag project=az900-lab -o table
 az tag list --query "[].tagName" -o tsv
 ```

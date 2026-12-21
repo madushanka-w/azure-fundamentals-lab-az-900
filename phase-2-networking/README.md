@@ -61,7 +61,7 @@ bash phase-2-networking/scripts/create-vnets.sh                         # [SKIP]
 ```bash
 az network vnet list -g rg-network \
   --query "[].{vnet:name, location:location, subnets:subnets[].{n:name, p:addressPrefix || addressPrefixes[0], defaultOutbound:defaultOutboundAccess}}" -o jsonc
-bash phase-1-cloud-concepts/scripts/check-tags.sh --resources
+bash phase-1-cloud-concepts/scripts/check-tags.sh
 ```
 
 | Check | Result |
@@ -80,3 +80,5 @@ bash phase-1-cloud-concepts/scripts/check-tags.sh --resources
 - The Portal stores the subnet range in `addressPrefixes` (a list), so `--query addressPrefix` returns `null`. Use `addressPrefix || addressPrefixes[0]`.
 - The VNet form's Tags tab defaults each tag to **"All resources selected"**, so Review + create lists the tag set several times. A resource can't have duplicate tag names; check with `az network vnet show … --query tags`.
 - The **Portal ignores `az config` defaults**: pick East Asia on every create form.
+- **Never "Create new" a resource group in the Portal.** It gets no tags, so `teardown.sh` (deletes only RGs tagged `project=az900-lab`) skips it. Create RGs with `create-resource-groups.sh phase-N`, and end every session with plain `check-tags.sh`, which checks resource groups **and** resources (`--resources` alone missed an untagged `rg-network`).
+- **`NetworkWatcherRG` appears automatically** with the first VNet in a region (a free Network Watcher). Both scripts skip it; Step 4 uses Network Watcher to test NSG rules.
