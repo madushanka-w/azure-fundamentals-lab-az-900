@@ -1,4 +1,63 @@
----
+## Step 0 — Region move: Southeast Asia → East Asia
+
+> Phase 2 onwards runs in `eastasia` (Hong Kong), because Southeast Asia blocks every small VM size for this subscription. The region you want isn't always a region you can use.
+
+**What happened**
+
+| Check (2026-12-15) | Result |
+|---|---|
+| `southeastasia`: `B1s`, `B1ls`, `B2s`, `B2ats_v2`, `B2pts_v2` | ❌ `Location:NotAvailableForSubscription` + `Zone:NotAvailableForSubscription` |
+| BS series (`B1s`) quota increase | ❌ "End of Life — use a current-generation series" (quota was never the problem) |
+| `Standard_B2ats_v2` in `eastasia` | ✅ zones 1, 2, 3, no restrictions |
+| `Standard_B2ats_v2` in `australiaeast` | ✅ zones 1, 2, 3 (fallback) |
+| `centralindia`, `japaneast` | ❌ zones blocked |
+| `southindia`, `koreacentral` | ❌ location blocked |
+
+**Decision**
+
+| Item | Before (Phase 0–1) | From Phase 2 |
+|---|---|---|
+| Region | `southeastasia` (Singapore) | `eastasia` (Hong Kong, Southeast Asia's pair) |
+| Lab VM size | `Standard_B1s` (end of life) | `Standard_B2ats_v2` (Basv2, 2 vCPU · 1 GiB, AMD x64) |
+| Price (Linux, PAYG) | — | $0.0131/h ≈ **$9.56/month** (australiaeast $0.0211/h ≈ $15.40) |
+
+Phase 1 docs keep `southeastasia` as the region that was explored there; only new resources move.
+
+**CLI**
+
+```bash
+az config set defaults.location=eastasia     # default for every az command
+```
+
+In `scripts/lab-standards.sh`:
+
+```bash
+LAB_LOCATION="eastasia"
+```
+
+Also updated: root `README.md`, `docs/naming-and-tagging.md`, the region line in `phase-0-setup/README.md`.
+
+**Verify**
+
+```bash
+az config get defaults.location -o tsv        # eastasia
+grep LAB_LOCATION scripts/lab-standards.sh    # LAB_LOCATION="eastasia"
+```
+
+| Check | Result |
+|---|---|
+| CLI default = `eastasia` | ✅ |
+| `LAB_LOCATION="eastasia"`, scripts create there | ✅ |
+
+**Gotchas**
+
+- **The Portal ignores `az config` defaults.** Pick East Asia on every Portal create form.
+- `az vm list-skus` **hides** blocked sizes unless you add `--all`, so a blocked size looks like it doesn't exist.
+- A size can be blocked at **location** level (no VMs at all) or only at **zone** level (VMs without a zone work). Read the `reasonCode`.
+- Restrictions are **per subscription**: another account may see the same region open.
+
+<br>
+<br>
 
 ## Step 1 — Hub-spoke VNets + subnets
 
