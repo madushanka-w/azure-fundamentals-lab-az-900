@@ -143,7 +143,7 @@ done
 |---|---|
 | 4 halves `Connected` / `FullyInSync` | ✅ |
 | Hub learns `10.1.0.0/16` + `10.2.0.0/16`; each spoke learns only `10.0.0.0/16` | ✅ (non-transitive) |
-| Peer `vnet-hub` with `vnet-overlap-test` `10.0.128.0/17` | ❌ `<CODE>` (expected) |
+| Peer `vnet-hub` with `vnet-overlap-test` `10.0.128.0/17` | ❌ `VnetAddressSpacesOverlap` (expected) |
 | Delete `peer-spoke-data-to-hub` | hub half → `Disconnected`; script re-run → `[FIX]` + `[CREATE]` → `Connected` |
 
 **Gotchas**
