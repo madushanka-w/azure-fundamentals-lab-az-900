@@ -82,3 +82,76 @@ bash phase-1-cloud-concepts/scripts/check-tags.sh
 - The **Portal ignores `az config` defaults**: pick East Asia on every create form.
 - **Never "Create new" a resource group in the Portal.** It gets no tags, so `teardown.sh` (deletes only RGs tagged `project=az900-lab`) skips it. Create RGs with `create-resource-groups.sh phase-N`, and end every session with plain `check-tags.sh`, which checks resource groups **and** resources (`--resources` alone missed an untagged `rg-network`).
 - **`NetworkWatcherRG` appears automatically** with the first VNet in a region (a free Network Watcher). Both scripts skip it; Step 4 uses Network Watcher to test NSG rules.
+
+
+<br>
+<br>
+
+## Step 2 — VNet peering
+
+> Each spoke is peered with the hub (both directions), so the hub reaches both spokes over the Microsoft backbone. The spokes can't reach each other, because peering is not transitive.
+
+**Key ideas**
+
+| Term | Meaning |
+|---|---|
+| VNet peering | Joins two VNets directly. Private IPs, no gateway, no public IP, same latency as inside one VNet |
+| Two halves | A peering lives in one VNet and points at the other. One half = `Initiated`, both halves = `Connected`, other half deleted = `Disconnected` |
+| Non-transitive | app ↔ hub and hub ↔ data do **not** give app ↔ data. That needs a hub router (Firewall/NVA + route tables + forwarded traffic), a direct peering, or Virtual WAN |
+| No overlap | Peered address spaces must not overlap, not even partly |
+| Regional / global | Same region / different regions. Both are charged per GB on both ends; the peering itself is free |
+
+**Peerings** (resource group `rg-network`, all settings: VNet access ✅, forwarded traffic ☐, gateway transit ☐, use remote gateways ☐)
+
+| Local VNet | Peering | Remote VNet | Learns | Built with |
+|---|---|---|---|---|
+| `vnet-hub` | `peer-hub-to-spoke-app` | `vnet-spoke-app` | `10.1.0.0/16` | Portal |
+| `vnet-spoke-app` | `peer-spoke-app-to-hub` | `vnet-hub` | `10.0.0.0/16` | Portal |
+| `vnet-hub` | `peer-hub-to-spoke-data` | `vnet-spoke-data` | `10.2.0.0/16` | CLI |
+| `vnet-spoke-data` | `peer-spoke-data-to-hub` | `vnet-hub` | `10.0.0.0/16` | CLI |
+
+<br>
+<br>
+
+<p align="center"><img src="images/step-2-vnet-peering.svg" alt="Step 2 — hub peered with both spokes; spokes not connected; overlapping VNet refused" width="800"></p>
+
+<br>
+<br>
+
+**Portal** (`vnet-hub` → Peerings → + Add): one form creates **both** halves. Remote link name `peer-spoke-app-to-hub` and local link name `peer-hub-to-spoke-app`, which must match the script's names. Only "Allow … to access …" is ticked on each side. No Tags tab, because peerings can't be tagged.
+
+**CLI**
+
+```bash
+bash phase-2-networking/scripts/create-vnets.sh       # VNets first
+bash phase-2-networking/scripts/create-peerings.sh    # [SKIP] ×2 (Portal), [CREATE] ×2: Initiated → Connected
+bash phase-2-networking/scripts/create-peerings.sh    # [SKIP] ×4 → idempotent
+```
+
+`create-peerings.sh` checks the RG and VNets first, then for each half: missing → create, exists → skip, `Disconnected` → delete and recreate. It ends with a per-VNet table of state, sync level and the address space each VNet learns.
+
+**Verify**
+
+```bash
+for v in vnet-hub vnet-spoke-app vnet-spoke-data; do
+  az network vnet peering list -g rg-network --vnet-name "$v" \
+    --query "[].{peering:name, state:peeringState, sync:peeringSyncLevel, learns:join(', ', remoteVirtualNetworkAddressSpace.addressPrefixes)}" -o table
+done
+```
+
+| Check | Result |
+|---|---|
+| 4 halves `Connected` / `FullyInSync` | ✅ |
+| Hub learns `10.1.0.0/16` + `10.2.0.0/16`; each spoke learns only `10.0.0.0/16` | ✅ (non-transitive) |
+| Peer `vnet-hub` with `vnet-overlap-test` `10.0.128.0/17` | ❌ `<CODE>` (expected) |
+| Delete `peer-spoke-data-to-hub` | hub half → `Disconnected`; script re-run → `[FIX]` + `[CREATE]` → `Connected` |
+
+**Gotchas**
+
+- **One CLI command = one half.** A single `az network vnet peering create` leaves the peering `Initiated` with no traffic. Only the Portal form makes both halves at once.
+- **Portal names must match the script.** If the names differ, the script sees "missing" and tries to add a second peering between the same VNets, which Azure refuses.
+- **`Disconnected` doesn't heal itself.** Delete that half and recreate it.
+- **Non-transitive is per peering, not per region.** Being in the same region and RG doesn't make spoke-app reach spoke-data.
+- **Peerings can't have tags** (child resources, like subnets), so `check-tags.sh` never lists them. Teardown removes them with `rg-network`.
+- **Changing a peered VNet's address space** sets `peeringSyncLevel` to `LocalNotInSync` / `RemoteNotInSync` until you run Sync (`az network vnet peering sync`).
+- The packet-level proof that spoke-app can't ping spoke-data comes in **Step 4**, when the test VMs exist.
